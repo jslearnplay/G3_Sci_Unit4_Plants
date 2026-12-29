@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 4: Classifying Plants | 森林植物觀察手札</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Nunito (friendly rounded headings), Inter, Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#F2F7F4',
+              100: '#E1EDE5',
+              200: '#C3DBC9',
+              500: '#4A7C59',
+              600: '#3D694A',
+              700: '#2D4F38',
+              800: '#1F3827'
+            },
+            cream: '#FDFBF7',
+            parchment: '#F4EFE6',
+            wood: {
+              400: '#A67856',
+              500: '#8B5E3C',
+              600: '#6E492D'
+            },
+            terracotta: {
+              400: '#E5835E',
+              500: '#D96B43',
+              600: '#B85430'
+            }
+          },
+          fontFamily: {
+            display: ['Nunito', 'Noto Sans TC', 'sans-serif'],
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Forest Botanical Field Journal subtle paper background */
+    body {
+      background-color: #FDFBF7;
+      background-image:
+        radial-gradient(#D9D2C5 0.8px, transparent 0.8px),
+        radial-gradient(#E8E1D5 0.8px, #FDFBF7 0.8px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #2C3531;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+    }
+
+    /* Language toggle: hide Traditional Chinese when english-only is active */
+    body.english-only .zh {
+      display: none !important;
+    }
+
+    /* Journal Card Shadow & Border */
+    .journal-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E5DEC9;
+      box-shadow: 0 4px 14px rgba(45, 79, 56, 0.06);
+      border-radius: 1rem;
+    }
+
+    .parchment-card {
+      background: #F4EFE6;
+      border: 1.5px solid #E2D7C3;
+      border-radius: 1rem;
+    }
+
+    /* Smooth tab panel animation */
+    .module-panel {
+      display: none;
+      animation: fadeIn 0.28s ease-out;
+    }
+    .module-panel.active {
+      display: block;
+    }
+
+    .lab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .lab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 3D Flip Card Styles for Glossary */
+    .flip-card {
+      perspective: 1000px;
+      height: 230px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1rem;
+    }
+    .flip-card-front {
+      background: #FFFFFF;
+      border: 2px solid #DCE7DF;
+      box-shadow: 0 4px 12px rgba(45, 79, 56, 0.07);
+    }
+    .flip-card-back {
+      background: #F4EFE6;
+      border: 2px solid #8B5E3C;
+      transform: rotateY(180deg);
+      box-shadow: 0 6px 16px rgba(139, 94, 60, 0.12);
+    }
+
+    /* Mind Map Mask Mode */
+    .mindmap-node.masked .mask-content {
+      filter: blur(7px);
+      user-select: none;
+      opacity: 0.35;
+    }
+    .mindmap-node.masked::after {
+      content: '❓ Tap to reveal';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(244, 239, 230, 0.92);
+      color: #8B5E3C;
+      font-weight: 700;
+      font-size: 0.78rem;
+      border-radius: 0.75rem;
+      border: 1.5px dashed #8B5E3C;
+    }
+    .mindmap-node.masked.revealed::after {
+      display: none;
+    }
+    .mindmap-node.masked.revealed .mask-content {
+      filter: none;
+      opacity: 1;
+    }
+
+    /* Speaker Button Pulse */
+    .tts-btn {
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .tts-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Custom Scrollbar for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- FIXED TOP UTILITY BAR                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sage-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5">
+      <!-- Top Row: Title + Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand Title -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-sage-500 text-white flex items-center justify-center shadow-sm shrink-0">
+            <!-- Botanical Leaf SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-sage-700 leading-tight">
+              Unit 4: Classifying Plants
+            </h1>
+            <p class="text-xs text-wood-500 font-medium leading-tight">
+              <span class="zh">三年級自然｜植物分類探險手札 (p. 49–65)</span>
+              <span class="hidden">Grade 3 Science Field Journal</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Utility Controls: Language + TTS Speed + Stop -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Language Toggle -->
+          <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-bold bg-sage-100 text-sage-700 hover:bg-sage-200 border border-sage-200 transition flex items-center gap-1.5">
+            <span>🌐</span>
+            <span id="langToggleLabel">雙語輔助 (EN+繁中)</span>
+          </button>
+
+          <!-- TTS Speed Selector -->
+          <div class="flex items-center bg-parchment rounded-full p-0.5 border border-wood-400/30" role="group" aria-label="Reading speed">
+            <span class="text-[11px] font-bold text-wood-500 px-2 hidden sm:inline">🔊</span>
+            <button type="button" class="speed-btn px-2 py-1 rounded-full text-[11px] font-bold text-wood-600 hover:bg-white/70 transition" data-speed="0.75">0.75x</button>
+            <button type="button" class="speed-btn px-2 py-1 rounded-full text-[11px] font-bold bg-sage-500 text-white shadow-sm transition" data-speed="1.0">1.0x</button>
+            <button type="button" class="speed-btn px-2 py-1 rounded-full text-[11px] font-bold text-wood-600 hover:bg-white/70 transition" data-speed="1.2">1.2x</button>
+          </div>
+
+          <!-- Stop Audio Button -->
+          <button id="stopAudioBtn" type="button" class="px-2.5 py-1.5 rounded-full text-xs font-bold bg-terracotta-500/10 text-terracotta-600 hover:bg-terracotta-500 hover:text-white border border-terracotta-400/30 transition" title="Stop Read-Aloud">
+            ⏹ <span class="hidden sm:inline">Stop</span><span class="zh hidden sm:inline"> 停止</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar Row -->
+      <div class="mt-2 flex items-center gap-3">
+        <div class="flex-1 flex items-center gap-2">
+          <span class="text-[11px] font-bold text-sage-700 whitespace-nowrap">
+            🧭 <span id="progressText">Explorer Progress: 0%</span>
+          </span>
+          <div class="flex-1 h-2 bg-sage-100 rounded-full overflow-hidden border border-sage-200/70">
+            <div id="progressBarFill" class="h-full bg-gradient-to-r from-sage-500 to-terracotta-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button id="openResetModalBtn" type="button" class="text-[11px] font-semibold text-wood-500 hover:text-terracotta-600 underline decoration-dotted transition whitespace-nowrap">
+          Reset <span class="zh">重設進度</span>
+        </button>
+      </div>
+
+      <!-- 5-Module Navigation Tabs -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" aria-label="Learning Modules">
+        <button type="button" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-sage-700 text-white shadow-sm" data-module="mod1">
+          <span>🏕️</span> <span>1. Why Classify?</span> <span class="zh text-[11px] opacity-90">探險啟程</span>
+        </button>
+        <button type="button" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-parchment text-sage-700 hover:bg-sage-100" data-module="mod2">
+          <span>🔬</span> <span>2. 4 Labs</span> <span class="zh text-[11px] opacity-90">分類實驗室</span>
+        </button>
+        <button type="button" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-parchment text-sage-700 hover:bg-sage-100" data-module="mod3">
+          <span>🗺️</span> <span>3. Mind Map</span> <span class="zh text-[11px] opacity-90">互動心智圖</span>
+        </button>
+        <button type="button" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-parchment text-sage-700 hover:bg-sage-100" data-module="mod4">
+          <span>🗂️</span> <span>4. Glossary</span> <span class="zh text-[11px] opacity-90">字彙翻翻卡</span>
+        </button>
+        <button type="button" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-parchment text-sage-700 hover:bg-sage-100" data-module="mod5">
+          <span>🏆</span> <span>5. Quiz</span> <span class="zh text-[11px] opacity-90">課本測驗</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN CONTENT AREA                                                     -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 space-y-8">
+
+    <!-- =================================================================== -->
+    <!-- MODULE 1: EXPLORER'S START & WHY CLASSIFY? (p. 49–51)               -->
+    <!-- =================================================================== -->
+    <section id="mod1" class="module-panel active space-y-6">
+      <!-- Forest Dialogue Banner -->
+      <div class="journal-card overflow-hidden">
+        <div class="bg-gradient-to-br from-sage-700 via-sage-600 to-sage-500 p-5 sm:p-7 text-white relative">
+          <div class="flex flex-col md:flex-row items-center gap-6">
+            <!-- Inline SVG: Two Young Explorers in the Forest -->
+            <div class="w-full md:w-5/12 flex justify-center">
+              <svg viewBox="0 0 320 200" class="w-full max-w-[320px] h-auto rounded-2xl bg-sage-800/40 border border-white/20 p-2" role="img" aria-label="Two young explorers in a forest">
+                <!-- Sky & Trees -->
+                <rect x="0" y="0" width="320" height="200" rx="14" fill="#DCEBD9"/>
+                <rect x="0" y="135" width="320" height="65" rx="8" fill="#8FB98B"/>
+                <!-- Background Trees -->
+                <rect x="26" y="30" width="16" height="110" fill="#7A5638"/>
+                <circle cx="34" cy="36" r="28" fill="#4A7C59"/>
+                <rect x="274" y="25" width="18" height="115" fill="#7A5638"/>
+                <circle cx="283" cy="32" r="32" fill="#3D694A"/>
+                <!-- Red Flower on left -->
+                <line x1="60" y1="158" x2="60" y2="132" stroke="#2D4F38" stroke-width="3"/>
+                <circle cx="60" cy="128" r="7" fill="#D96B43"/>
+                <circle cx="60" cy="128" r="3" fill="#F6D55C"/>
+                <!-- Fern on right -->
+                <path d="M250 160 Q235 130 220 120 M250 160 Q255 125 270 115 M250 160 Q268 135 288 132" stroke="#2D4F38" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <!-- Girl Explorer (Left) -->
+                <g transform="translate(95, 72)">
+                  <rect x="10" y="45" width="22" height="32" rx="6" fill="#3B6EA5"/>
+                  <line x1="15" y1="77" x2="15" y2="95" stroke="#2C4C70" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="27" y1="77" x2="27" y2="95" stroke="#2C4C70" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="21" cy="28" r="14" fill="#FAD7B8"/>
+                  <!-- Explorer Hat -->
+                  <ellipse cx="21" cy="17" rx="20" ry="5" fill="#8B5E3C"/>
+                  <path d="M8 17 Q21 0 34 17 Z" fill="#A67856"/>
+                  <!-- Face -->
+                  <circle cx="17" cy="27" r="1.8" fill="#2C3531"/>
+                  <circle cx="25" cy="27" r="1.8" fill="#2C3531"/>
+                  <path d="M17 33 Q21 37 25 33" stroke="#2C3531" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                </g>
+                <!-- Boy Explorer with Magnifying Glass (Right) -->
+                <g transform="translate(175, 86)">
+                  <rect x="8" y="40" width="24" height="28" rx="6" fill="#3B6EA5"/>
+                  <circle cx="20" cy="24" r="13" fill="#FAD7B8"/>
+                  <ellipse cx="20" cy="14" rx="19" ry="5" fill="#8B5E3C"/>
+                  <path d="M8 14 Q20 -2 32 14 Z" fill="#A67856"/>
+                  <circle cx="16" cy="23" r="1.8" fill="#2C3531"/>
+                  <circle cx="24" cy="23" r="1.8" fill="#2C3531"/>
+                  <path d="M17 29 Q20 32 23 29" stroke="#2C3531" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                  <!-- Magnifying Glass -->
+                  <line x1="34" y1="45" x2="45" y2="34" stroke="#5C3D28" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="49" cy="30" r="8" fill="#E3F4FA" stroke="#2C4C70" stroke-width="2.5"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Interactive Speech Bubbles -->
+            <div class="w-full md:w-7/12 space-y-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide">
+                <span>🌲 UNIT 4 • LET'S FIND OUT</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                Why Do We Need to Classify Plants?
+              </h2>
+              <p class="zh text-sage-100 text-sm">為什麼我們需要幫植物分類？點擊下方探險家對話聽聽看！</p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <button type="button" class="tts-btn text-left p-3.5 rounded-2xl bg-cream text-sage-800 hover:bg-white shadow-sm border-2 border-sage-200 transition" data-tts="Does this plant produce flowers?">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-extrabold text-terracotta-600">👧 Explorer Maya</span>
+                    <span class="text-sm">🔊</span>
+                  </div>
+                  <p class="font-bold text-sm">"Does this plant produce flowers?"</p>
+                  <p class="zh text-xs text-wood-500 mt-1">「這棵植物會開花嗎？」</p>
+                </button>
+
+                <button type="button" class="tts-btn text-left p-3.5 rounded-2xl bg-cream text-sage-800 hover:bg-white shadow-sm border-2 border-sage-200 transition" data-tts="What are these brown dots under the leaf?">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-extrabold text-sage-600">👦 Explorer Leo</span>
+                    <span class="text-sm">🔊</span>
+                  </div>
+                  <p class="font-bold text-sm">"What are these brown dots under the leaf?"</p>
+                  <p class="zh text-xs text-wood-500 mt-1">「葉子背面這些咖啡色小點是什麼？」</p>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Where Plants Grow (3 Habitat Cards) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-xl font-extrabold text-sage-700">1. Where Can Plants Be Found?</h3>
+            <p class="zh text-sm text-wood-500">植物生長在各種不同的地方（課本 p. 50）</p>
+          </div>
+          <button type="button" class="tts-btn px-3 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs font-bold hover:bg-sage-200" data-tts="Plants can be found in many places. They can be found on the ground, on buildings, on other plants, on rocks or even in water.">
+            🔊 Listen <span class="zh">朗讀</span>
+          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-4">
+          <!-- Habitat 1: Climbs on other plants -->
+          <div class="journal-card p-4 flex flex-col justify-between hover:border-sage-500 transition">
+            <svg viewBox="0 0 200 120" class="w-full h-28 rounded-xl bg-sage-50 mb-3">
+              <rect x="88" y="10" width="24" height="110" fill="#8B5E3C"/>
+              <path d="M84 110 C125 90, 75 70, 118 50 C130 35, 80 25, 110 12" stroke="#4A7C59" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="78" cy="85" rx="12" ry="6" transform="rotate(-25 78 85)" fill="#5E996E"/>
+              <ellipse cx="126" cy="52" rx="12" ry="6" transform="rotate(20 126 52)" fill="#5E996E"/>
+              <ellipse cx="82" cy="30" rx="11" ry="5" transform="rotate(-20 82 30)" fill="#4A7C59"/>
+            </svg>
+            <div>
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-sage-700">Climbs on other plants</h4>
+                <button type="button" class="tts-btn text-sage-600 hover:text-sage-800" data-tts="This plant climbs on other plants.">🔊</button>
+              </div>
+              <p class="zh text-xs text-wood-500 mt-1">攀爬在其他植物上（藤蔓）</p>
+            </div>
+          </div>
+
+          <!-- Habitat 2: Floats on water -->
+          <div class="journal-card p-4 flex flex-col justify-between hover:border-sage-500 transition">
+            <svg viewBox="0 0 200 120" class="w-full h-28 rounded-xl bg-sky-50 mb-3">
+              <rect x="0" y="45" width="200" height="75" fill="#7FB5C9"/>
+              <ellipse cx="65" cy="78" rx="36" ry="16" fill="#4A7C59" stroke="#2D4F38" stroke-width="2"/>
+              <ellipse cx="135" cy="88" rx="38" ry="17" fill="#5E996E" stroke="#2D4F38" stroke-width="2"/>
+              <circle cx="105" cy="68" r="10" fill="#FDFBF7"/>
+              <circle cx="105" cy="68" r="4" fill="#F2C94C"/>
+            </svg>
+            <div>
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-sage-700">Floats on water</h4>
+                <button type="button" class="tts-btn text-sage-600 hover:text-sage-800" data-tts="These plants float on water.">🔊</button>
+              </div>
+              <p class="zh text-xs text-wood-500 mt-1">漂浮在水面上（大王蓮、水生植物）</p>
+            </div>
+          </div>
+
+          <!-- Habitat 3: Grows in soil -->
+          <div class="journal-card p-4 flex flex-col justify-between hover:border-sage-500 transition">
+            <svg viewBox="0 0 200 120" class="w-full h-28 rounded-xl bg-amber-50/70 mb-3">
+              <rect x="0" y="88" width="200" height="32" fill="#7A5230"/>
+              <g transform="translate(45, 28)">
+                <line x1="15" y1="60" x2="15" y2="25" stroke="#4A7C59" stroke-width="4"/>
+                <path d="M15 2 L27 32 L3 32 Z" fill="#C92A49"/>
+              </g>
+              <g transform="translate(90, 20)">
+                <line x1="15" y1="68" x2="15" y2="28" stroke="#4A7C59" stroke-width="4"/>
+                <path d="M15 0 L28 34 L2 34 Z" fill="#D9385A"/>
+              </g>
+              <g transform="translate(135, 30)">
+                <line x1="15" y1="58" x2="15" y2="25" stroke="#4A7C59" stroke-width="4"/>
+                <path d="M15 4 L26 32 L4 32 Z" fill="#C92A49"/>
+              </g>
+            </svg>
+            <div>
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-sage-700">Grows in soil</h4>
+                <button type="button" class="tts-btn text-sage-600 hover:text-sage-800" data-tts="These plants grow in soil.">🔊</button>
+              </div>
+              <p class="zh text-xs text-wood-500 mt-1">生長在土壤中（陸生花草）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amazing Plant Diversity (4 Discovery Cards) -->
+      <div class="space-y-3">
+        <div>
+          <h3 class="text-xl font-extrabold text-sage-700">2. Amazing Plant Diversity</h3>
+          <p class="zh text-sm text-wood-500">植物有不同的大小、形狀與顏色（課本 p. 51）— 點擊卡片探索世界之最！</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Redwood -->
+          <div class="journal-card p-4 space-y-2 hover:shadow-md transition">
+            <svg viewBox="0 0 160 100" class="w-full h-24 rounded-xl bg-sky-50">
+              <rect x="42" y="10" width="18" height="90" fill="#8B4513"/>
+              <rect x="74" y="5" width="22" height="95" fill="#A0522D"/>
+              <rect x="110" y="15" width="16" height="85" fill="#7A3B10"/>
+              <circle cx="85" cy="14" r="24" fill="#2D4F38" opacity="0.85"/>
+            </svg>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">Tallest 最高</span>
+              <button type="button" class="tts-btn" data-tts="Redwood trees are the tallest trees in the world.">🔊</button>
+            </div>
+            <h4 class="font-extrabold text-sage-800">Redwood Trees</h4>
+            <p class="text-xs text-slate-600">The tallest trees in the world.</p>
+            <p class="zh text-xs text-wood-500">紅杉樹是世界上最高的樹。</p>
+          </div>
+
+          <!-- Rafflesia -->
+          <div class="journal-card p-4 space-y-2 hover:shadow-md transition">
+            <svg viewBox="0 0 160 100" class="w-full h-24 rounded-xl bg-parchment">
+              <g transform="translate(80,52)">
+                <circle cx="0" cy="-24" r="16" fill="#C0392B"/>
+                <circle cx="23" cy="-7" r="16" fill="#C0392B"/>
+                <circle cx="14" cy="20" r="16" fill="#C0392B"/>
+                <circle cx="-14" cy="20" r="16" fill="#C0392B"/>
+                <circle cx="-23" cy="-7" r="16" fill="#C0392B"/>
+                <circle cx="0" cy="0" r="14" fill="#5C1A1B"/>
+                <circle cx="-22" cy="-10" r="2" fill="#F9E79F"/>
+                <circle cx="22" cy="-5" r="2" fill="#F9E79F"/>
+                <circle cx="0" cy="-25" r="2" fill="#F9E79F"/>
+              </g>
+            </svg>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-terracotta-400/20 text-terracotta-600">Largest Flower 最大</span>
+              <button type="button" class="tts-btn" data-tts="The rafflesia plant has the largest flowers in the world.">🔊</button>
+            </div>
+            <h4 class="font-extrabold text-sage-800">Rafflesia Plant</h4>
+            <p class="text-xs text-slate-600">Has the largest flowers in the world.</p>
+            <p class="zh text-xs text-wood-500">萊佛士花擁有世界上最大的花朵。</p>
+          </div>
+
+          <!-- Ferns -->
+          <div class="journal-card p-4 space-y-2 hover:shadow-md transition">
+            <svg viewBox="0 0 160 100" class="w-full h-24 rounded-xl bg-sage-50">
+              <path d="M80 90 Q60 50 30 30 M80 90 Q75 45 75 18 M80 90 Q100 50 130 30" stroke="#3D694A" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <path d="M80 90 Q55 68 25 65 M80 90 Q105 68 135 65" stroke="#5E996E" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">Diverse 多樣</span>
+              <button type="button" class="tts-btn" data-tts="There are many different kinds of ferns.">🔊</button>
+            </div>
+            <h4 class="font-extrabold text-sage-800">Ferns</h4>
+            <p class="text-xs text-slate-600">There are many different kinds of ferns.</p>
+            <p class="zh text-xs text-wood-500">世界上有許多不同種類的蕨類。</p>
+          </div>
+
+          <!-- Mosses -->
+          <div class="journal-card p-4 space-y-2 hover:shadow-md transition">
+            <svg viewBox="0 0 160 100" class="w-full h-24 rounded-xl bg-stone-200/70">
+              <rect x="0" y="0" width="160" height="100" fill="#8C7A6B"/>
+              <path d="M10 85 Q35 55 60 72 Q90 45 120 68 Q140 55 155 85 L155 100 L10 100 Z" fill="#5D9B47"/>
+              <path d="M25 88 Q50 65 75 80 Q105 60 135 82 L135 100 L25 100 Z" fill="#76B852"/>
+            </svg>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">Tiny 微小</span>
+              <button type="button" class="tts-btn" data-tts="Mosses are tiny plants.">🔊</button>
+            </div>
+            <h4 class="font-extrabold text-sage-800">Mosses</h4>
+            <p class="text-xs text-slate-600">Mosses are tiny plants.</p>
+            <p class="zh text-xs text-wood-500">苔蘚是非常微小的植物。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Concept Highlight Box -->
+      <div class="parchment-card p-5 sm:p-6 border-l-4 border-l-sage-600">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-terracotta-600">💡 Key Takeaway <span class="zh">核心重點</span></div>
+            <p class="text-base sm:text-lg font-bold text-sage-800 leading-relaxed">
+              "To understand the great diversity of plants around us, it is important to classify these plants. This helps us to study and understand the plants around us in a more <span class="underline decoration-terracotta-500 decoration-2 underline-offset-4">orderly way</span>."
+            </p>
+            <p class="zh text-sm text-wood-600">
+              為了認識周遭各式各樣的植物，將植物「分類（classify）」非常重要，這能幫助我們用更<strong>有條理（orderly way）</strong>的方式研究與了解它們。
+            </p>
+          </div>
+          <button type="button" class="tts-btn shrink-0 self-start sm:self-center px-4 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-sm hover:bg-sage-700 shadow-sm" data-tts="To understand the great diversity of plants around us, it is important to classify these plants. This helps us to study and understand the plants around us in a more orderly way.">
+            🔊 Read Aloud
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 2: FOUR PLANT CLASSIFICATION LABS (p. 52–61)                 -->
+    <!-- =================================================================== -->
+    <section id="mod2" class="module-panel space-y-5">
+      <!-- Sub-tabs for the 4 Labs -->
+      <div class="journal-card p-2 flex flex-wrap gap-2">
+        <button type="button" class="lab-tab flex-1 min-w-[140px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sage-600 text-white transition" data-lab="lab1">
+          🪵 Lab 1: Stems <span class="zh block text-[11px] font-normal opacity-90">莖的種類</span>
+        </button>
+        <button type="button" class="lab-tab flex-1 min-w-[140px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-parchment text-sage-700 hover:bg-sage-100 transition" data-lab="lab2">
+          🌸 Lab 2: Flowers <span class="zh block text-[11px] font-normal opacity-90">開花 vs. 不開花</span>
+        </button>
+        <button type="button" class="lab-tab flex-1 min-w-[140px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-parchment text-sage-700 hover:bg-sage-100 transition" data-lab="lab3">
+          🔬 Lab 3: Seeds &amp; Spores <span class="zh block text-[11px] font-normal opacity-90">種子 vs. 孢子</span>
+        </button>
+        <button type="button" class="lab-tab flex-1 min-w-[140px] px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-parchment text-sage-700 hover:bg-sage-100 transition" data-lab="lab4">
+          🍎 Lab 4: Fruits Game <span class="zh block text-[11px] font-normal opacity-90">果實分類遊戲</span>
+        </button>
+      </div>
+
+      <!-- ===================== LAB 1: TYPES OF STEM ===================== -->
+      <div id="lab1" class="lab-panel active space-y-5">
+        <div class="journal-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xl font-extrabold text-sage-700">Interactive Height Ruler: Woody vs. Non-woody Stems</h3>
+              <p class="zh text-sm text-wood-500">點擊下方植物種類，觀察它們在尺規上的高度與莖的特徵（課本 p. 52–55）</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="stem-select-btn px-3 py-1.5 rounded-full text-xs font-bold bg-sage-700 text-white" data-stem="tree">🌳 Tree</button>
+              <button type="button" class="stem-select-btn px-3 py-1.5 rounded-full text-xs font-bold bg-parchment text-sage-700 hover:bg-sage-100" data-stem="shrub">🌺 Shrub</button>
+              <button type="button" class="stem-select-btn px-3 py-1.5 rounded-full text-xs font-bold bg-parchment text-sage-700 hover:bg-sage-100" data-stem="herb">🌼 Herb</button>
+              <button type="button" class="stem-select-btn px-3 py-1.5 rounded-full text-xs font-bold bg-parchment text-sage-700 hover:bg-sage-100" data-stem="grass">🌾 Grass</button>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 items-center">
+            <!-- Visual SVG Height Scale (0m to 10m+) -->
+            <div class="bg-sage-50/70 rounded-2xl border border-sage-200 p-4">
+              <svg id="stemRulerSvg" viewBox="0 0 320 220" class="w-full h-56">
+                <!-- Ruler axis -->
+                <line x1="48" y1="15" x2="48" y2="200" stroke="#8B5E3C" stroke-width="2.5"/>
+                <!-- 10m -->
+                <line x1="40" y1="25" x2="300" y2="25" stroke="#D5DFD8" stroke-dasharray="4 4"/>
+                <text x="8" y="29" font-size="11" font-weight="700" fill="#6E492D">10m+</text>
+                <!-- 6m threshold line -->
+                <line x1="40" y1="88" x2="300" y2="88" stroke="#D96B43" stroke-width="1.5" stroke-dasharray="5 3"/>
+                <text x="14" y="92" font-size="11" font-weight="800" fill="#D96B43">6m</text>
+                <!-- 1m -->
+                <line x1="40" y1="175" x2="300" y2="175" stroke="#D5DFD8" stroke-dasharray="4 4"/>
+                <text x="14" y="179" font-size="11" font-weight="700" fill="#6E492D">1m</text>
+                <!-- Ground 0m -->
+                <line x1="40" y1="198" x2="305" y2="198" stroke="#4A7C59" stroke-width="4"/>
+                <text x="14" y="202" font-size="11" font-weight="700" fill="#2D4F38">0m</text>
+
+                <!-- Dynamic Plant Graphic Container -->
+                <g id="stemPlantGraphic"></g>
+              </svg>
+            </div>
+
+            <!-- Plant Info Card -->
+            <div id="stemInfoCard" class="parchment-card p-5 space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Vine Comparison (Quick Check p. 55) & Bamboo Research Pop-up -->
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Vine Comparison -->
+          <div class="journal-card p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-extrabold text-sage-700 text-lg">🌿 Woody Vine vs. Non-woody Vine</h4>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-sage-100 text-sage-700">p. 53 &amp; 55</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-parchment">
+                <div class="text-2xl mb-1">🪵</div>
+                <div class="font-extrabold text-sm text-wood-600">Liana</div>
+                <div class="text-xs text-slate-600">Long, woody stem</div>
+                <div class="zh text-[11px] text-wood-500">木質藤本</div>
+              </div>
+              <div class="p-3 rounded-xl bg-sage-50">
+                <div class="text-2xl mb-1">🌸</div>
+                <div class="font-extrabold text-sm text-sage-700">Morning Glory</div>
+                <div class="text-xs text-slate-600">Long, fleshy, non-woody stem</div>
+                <div class="zh text-[11px] text-wood-500">牽牛花（非木質多肉莖）</div>
+              </div>
+            </div>
+            <button id="toggleVineCompareBtn" type="button" class="w-full py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-xs transition">
+              🔍 Reveal Quick Check: How are they similar &amp; different? <span class="zh">顯示比較解答</span>
+            </button>
+            <div id="vineCompareAnswer" class="hidden p-3.5 rounded-xl bg-cream border border-sage-200 text-xs space-y-1.5">
+              <p><strong class="text-sage-700">Similar:</strong> Both are vines that grow on other plants or objects (walls, fences, wooden support) for support. <span class="zh text-wood-500">相同點：兩者都是藤本植物，會攀附其他物體獲得支撐。</span></p>
+              <p><strong class="text-terracotta-600">Different:</strong> A liana has a <strong>woody stem</strong>, while a morning glory has a <strong>fleshy, non-woody stem</strong>. <span class="zh text-wood-500">不同點：Liana 具有木質莖，牽牛花則是多肉的非木質莖。</span></p>
+            </div>
+          </div>
+
+          <!-- Research Pop-up: Tallest Grass -->
+          <div class="journal-card p-5 flex flex-col justify-between space-y-3 bg-gradient-to-br from-cream to-sage-50">
+            <div class="space-y-2">
+              <span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">🔎 RESEARCH (p. 54)</span>
+              <h4 class="font-extrabold text-sage-800 text-lg">Do you know which is the tallest grass in the world?</h4>
+              <p class="zh text-xs text-wood-500">你知道世界上最高的「草」是什麼植物嗎？</p>
+            </div>
+            <button id="revealBambooBtn" type="button" class="w-full py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm shadow-sm transition">
+              🎋 Tap to Reveal Answer! <span class="zh">點擊揭曉</span>
+            </button>
+            <div id="bambooAnswer" class="hidden p-3.5 rounded-xl bg-white border border-sage-200 text-xs space-y-1">
+              <p class="font-extrabold text-sage-700 text-sm">Bamboo (竹子)!</p>
+              <p class="text-slate-600">Bamboo is actually a giant grass! It is used for building houses, making furniture, paper, musical instruments, and food (bamboo shoots).</p>
+              <p class="zh text-wood-500">竹子其實是世界上最高的草本植物！用途非常廣泛，可用於建築、家具、造紙、樂器與食用（竹筍）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== LAB 2: FLOWERING VS NON-FLOWERING ===================== -->
+      <div id="lab2" class="lab-panel space-y-5">
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Flowering Plants -->
+          <div class="journal-card p-5 space-y-3 border-t-4 border-t-terracotta-500">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-extrabold text-sage-800">🌺 Flowering Plants <span class="zh text-sm text-wood-500">開花植物</span></h3>
+              <button type="button" class="tts-btn text-sage-600" data-tts="Plants that produce flowers are called flowering plants. Examples include bougainvillea, ixora, sunflower, and grass.">🔊</button>
+            </div>
+            <p class="text-xs text-slate-600">Plants that produce flowers. <span class="zh text-wood-500">會開花的植物。</span></p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-pink-50/70 border border-pink-200/70 text-center">
+                <div class="text-2xl">🌸</div>
+                <div class="font-bold text-xs text-sage-800 mt-1">Bougainvillea</div>
+                <div class="zh text-[11px] text-wood-500">九重葛</div>
+              </div>
+              <div class="p-3 rounded-xl bg-red-50/70 border border-red-200/70 text-center">
+                <div class="text-2xl">🌺</div>
+                <div class="font-bold text-xs text-sage-800 mt-1">Ixora</div>
+                <div class="zh text-[11px] text-wood-500">仙丹花</div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-center">
+                <div class="text-2xl">🌻</div>
+                <div class="font-bold text-xs text-sage-800 mt-1">Sunflower</div>
+                <div class="zh text-[11px] text-wood-500">向日葵</div>
+              </div>
+              <div class="p-3 rounded-xl bg-sage-100 border-2 border-sage-500 text-center relative">
+                <span class="absolute -top-2 -right-1 text-[10px] font-extrabold bg-terracotta-500 text-white px-1.5 py-0.5 rounded-full">Surprise!</span>
+                <div class="text-2xl">🌾</div>
+                <div class="font-bold text-xs text-sage-800 mt-1">Grass</div>
+                <div class="zh text-[11px] text-wood-500">草（會開小花！）</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Non-flowering Plants -->
+          <div class="journal-card p-5 space-y-3 border-t-4 border-t-sage-600">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-extrabold text-sage-800">🌿 Non-flowering Plants <span class="zh text-sm text-wood-500">不開花植物</span></h3>
+              <button type="button" class="tts-btn text-sage-600" data-tts="Plants that do not produce flowers are called non-flowering plants. Examples include moss, bird's nest fern, staghorn fern, and monarch fern.">🔊</button>
+            </div>
+            <p class="text-xs text-slate-600">Plants that do not produce flowers. <span class="zh text-wood-500">不會開花的植物。</span></p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-center">
+                <div class="text-2xl">🟢</div>
+                <div class="font-bold text-xs text-sage-800 mt-1">Moss</div>
+                <div class="zh text-[11px] text-wood-500">苔蘚</div>
+              </div>
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-center">
+                <div class="text-2xl">🌿</div>
+                <div class="font-bold text-xs text-sage-800 mt-1">Bird's Nest Fern</div>
+                <div class="zh text-[11px] text-wood-500">山蘇（鳥巢蕨）</div>
+              </div>
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-center">
+                <div class="text-2xl">🦌</div>
+                <div class="font-bold text-xs text-sage-800 mt-1">Staghorn Fern</div>
+                <div class="zh text-[11px] text-wood-500">鹿角蕨</div>
+              </div>
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-center">
+                <div class="text-2xl">🍃</div>
+                <div class="font-bold text-xs text-sage-800 mt-1">Monarch Fern</div>
+                <div class="zh text-[11px] text-wood-500">王冠蕨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Common Misconception Magnifier -->
+        <div class="parchment-card p-5 space-y-3">
+          <h4 class="font-extrabold text-sage-800 flex items-center gap-2">
+            <span>🔍</span> Common Misconception Magnifier <span class="zh text-sm text-wood-500">易錯觀念放大鏡</span>
+          </h4>
+          <div class="grid md:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-xl bg-white border border-sage-200 space-y-1">
+              <div class="text-xs font-extrabold text-terracotta-600">1. Wait—is Grass flowering?</div>
+              <p class="text-xs text-slate-700"><strong>YES!</strong> Grasses produce tiny flowers, so grass is a <strong>flowering plant</strong>.</p>
+              <p class="zh text-[11px] text-wood-500">草會開出非常細小的花，因此屬於「開花植物」喔！</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-sage-200 space-y-1">
+              <div class="text-xs font-extrabold text-sage-700">2. Professor's Tip: Conifers 🌲</div>
+              <p class="text-xs text-slate-700"><strong>Conifers</strong> are non-flowering plants that produce <strong>cones</strong> instead of flowers.</p>
+              <p class="zh text-[11px] text-wood-500">針葉樹（Conifers）不開花，而是結出「毬果（cones）」。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-sage-200 space-y-1">
+              <div class="text-xs font-extrabold text-wood-600">3. Explore Q&amp;A (p. 56)</div>
+              <p class="text-xs text-slate-700">Do all flowering plants bloom all year? <strong>No!</strong> Some only flower in certain seasons.</p>
+              <p class="zh text-[11px] text-wood-500">並非所有開花植物都全年開花，有些只在特定季節開花。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== LAB 3: SEEDS VS SPORES ===================== -->
+      <div id="lab3" class="lab-panel space-y-5">
+        <!-- Seed-producing Fruits Sorter -->
+        <div class="journal-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold text-sage-700">🍉 Seed-producing Plants (p. 58)</h3>
+              <p class="text-xs text-slate-600">All flowering plants produce fruits. Seeds are found inside the fruits. <span class="zh text-wood-500">所有開花植物都會結果實，種子就在果實裡面。</span></p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" class="seed-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-sage-600 text-white" data-seed="many">Many Seeds <span class="zh">多顆種子</span></button>
+              <button type="button" class="seed-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-parchment text-sage-700" data-seed="one">One Seed <span class="zh">單顆種子</span></button>
+            </div>
+          </div>
+          <div id="seedFruitsGrid" class="grid sm:grid-cols-3 gap-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Interactive Microscope Viewer (Spore-producing plants) -->
+        <div class="journal-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold text-sage-700">🔬 Spore Microscope Station (p. 59)</h3>
+              <p class="text-xs text-slate-600">Non-flowering plants (ferns &amp; mosses) produce microscopic <strong>spores</strong>. Tap a plant to zoom in! <span class="zh text-wood-500">點擊下方蕨類或苔蘚，用顯微鏡放大觀察孢子長在哪裡！</span></p>
+            </div>
+            <button type="button" class="tts-btn px-3 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs font-bold" data-tts="In ferns, the spores are usually found in spore bags on the underside of the leaf. In mosses, the spores are contained within spore capsules at the top of the plant.">🔊 Listen</button>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <!-- Fern Clickable Card -->
+            <button id="zoomFernBtn" type="button" class="text-left p-4 rounded-2xl border-2 border-sage-200 hover:border-sage-600 bg-sage-50/60 transition group">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-sage-800">🌿 Fern (蕨類)</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white text-sage-700 group-hover:bg-sage-600 group-hover:text-white transition">🔍 Click to Zoom</span>
+              </div>
+              <svg viewBox="0 0 220 90" class="w-full h-24 rounded-xl bg-white border border-sage-100">
+                <line x1="20" y1="45" x2="200" y2="45" stroke="#2D4F38" stroke-width="3"/>
+                <path d="M40 45 L55 20 L70 45 L85 20 L100 45 L115 20 L130 45 L145 20 L160 45 L175 20 L190 45" fill="#5E996E"/>
+                <path d="M40 45 L55 70 L70 45 L85 70 L100 45 L115 70 L130 45 L145 70 L160 45 L175 70 L190 45" fill="#4A7C59"/>
+                <circle cx="115" cy="56" r="14" fill="none" stroke="#D96B43" stroke-width="2" stroke-dasharray="3 2"/>
+              </svg>
+            </button>
+
+            <!-- Moss Clickable Card -->
+            <button id="zoomMossBtn" type="button" class="text-left p-4 rounded-2xl border-2 border-sage-200 hover:border-sage-600 bg-sage-50/60 transition group">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-extrabold text-sage-800">🟢 Moss (苔蘚)</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white text-sage-700 group-hover:bg-sage-600 group-hover:text-white transition">🔍 Click to Zoom</span>
+              </div>
+              <svg viewBox="0 0 220 90" class="w-full h-24 rounded-xl bg-white border border-sage-100">
+                <path d="M25 80 Q60 35 110 55 Q160 30 195 80 Z" fill="#5D9B47"/>
+                <path d="M45 80 Q90 48 135 65 Q165 50 185 80 Z" fill="#76B852"/>
+                <circle cx="110" cy="48" r="14" fill="none" stroke="#D96B43" stroke-width="2" stroke-dasharray="3 2"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Microscope Zoom Result Display -->
+          <div id="microscopeView" class="parchment-card p-5 flex flex-col sm:flex-row items-center gap-5">
+            <div id="microscopeLens" class="w-36 h-36 rounded-full border-4 border-sage-700 bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+              <!-- Populated by JS -->
+            </div>
+            <div id="microscopeDesc" class="space-y-1.5 text-center sm:text-left">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== LAB 4: FRUIT CLASSIFICATION GAME ===================== -->
+      <div id="lab4" class="lab-panel space-y-5">
+        <div class="journal-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold text-sage-700">🍎 Fruit Classification Challenge (p. 60–61)</h3>
+              <p class="zh text-xs text-wood-500">點擊水果卡片上的分類按鈕，將水果放入正確的籃子！</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="fruit-round-btn px-3 py-1.5 rounded-full text-xs font-bold bg-sage-700 text-white" data-round="roundA">Round A: Fleshy vs. Dry</button>
+              <button type="button" class="fruit-round-btn px-3 py-1.5 rounded-full text-xs font-bold bg-parchment text-sage-700" data-round="roundB">Round B: Rough vs. Smooth</button>
+              <button id="resetFruitGameBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-bold bg-terracotta-500/15 text-terracotta-600 hover:bg-terracotta-500 hover:text-white transition">🔄 Reset</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between bg-parchment px-4 py-2 rounded-xl text-xs font-bold text-sage-800">
+            <span id="fruitRoundHint">Fleshy fruits are soft and juicy. Dry fruits are usually hard.</span>
+            <span id="fruitScoreBadge" class="px-2.5 py-0.5 rounded-full bg-sage-600 text-white">Score: 0 / 6</span>
+          </div>
+
+          <div id="fruitGameGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Quick Check p. 61 -->
+        <div class="parchment-card p-5 space-y-3">
+          <h4 class="font-extrabold text-sage-800">✅ Quick Check (p. 61)</h4>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-white border border-sage-200 space-y-2">
+              <p class="text-xs font-bold text-sage-800">1. Which part of a plant develops into fruit? <span class="zh font-normal text-wood-500">植物的哪個部位會發育成果實？</span></p>
+              <button type="button" class="qc-reveal-btn text-xs font-bold text-terracotta-600 underline" data-target="qc1Ans">Show Answer <span class="zh">看解答</span></button>
+              <p id="qc1Ans" class="hidden text-xs text-sage-700 bg-sage-50 p-2 rounded-lg font-semibold">The <strong>flower</strong> develops into fruit. <span class="zh">花朵（Flower）會發育成果實。</span></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-sage-200 space-y-2">
+              <p class="text-xs font-bold text-sage-800">2. What are four different ways of classifying plants? <span class="zh font-normal text-wood-500">四種幫植物分類的方法？</span></p>
+              <button type="button" class="qc-reveal-btn text-xs font-bold text-terracotta-600 underline" data-target="qc2Ans">Show Answer <span class="zh">看解答</span></button>
+              <p id="qc2Ans" class="hidden text-xs text-sage-700 bg-sage-50 p-2 rounded-lg font-semibold">(1) Types of stem, (2) Flowering or non-flowering, (3) Seeds or spores, (4) Types of fruit. <span class="zh">莖的種類、是否開花、種子或孢子、果實種類。</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 3: INTERACTIVE MIND MAP (p. 62)                              -->
+    <!-- =================================================================== -->
+    <section id="mod3" class="module-panel space-y-5">
+      <div class="journal-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-sage-700">🗺️ What We Have Learnt — Mind Map (p. 62)</h2>
+            <p class="zh text-sm text-wood-500">點擊任何節點查看重點說明與發音，或開啟「自我抽考遮罩」測試記憶！</p>
+          </div>
+          <button id="toggleMaskModeBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-wood-500 text-white hover:bg-wood-600 shadow-sm transition">
+            🙈 Quiz Mask Mode: OFF <span class="zh">自我抽考遮罩</span>
+          </button>
+        </div>
+
+        <!-- Root Node -->
+        <div class="flex justify-center">
+          <div class="px-8 py-3 rounded-2xl bg-terracotta-500 text-white font-extrabold text-xl shadow-md">
+            🌿 PLANTS <span class="zh text-sm font-normal opacity-95">植物</span>
+          </div>
+        </div>
+
+        <!-- 4 Main Branches -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- Branch 1: Have -->
+          <div class="p-4 rounded-2xl bg-sage-50 border-2 border-sage-200 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sage-700 text-center">① HAVE (莖的種類)</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-sage-300 hover:border-sage-600 text-left transition" data-node="woody">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-sage-800">WOODY STEMS</div>
+                  <div class="text-[11px] text-wood-500 mt-1">e.g. Baobab tree</div>
+                </div>
+              </button>
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-sage-300 hover:border-sage-600 text-left transition" data-node="nonwoody">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-sage-800">NON-WOODY STEMS</div>
+                  <div class="text-[11px] text-wood-500 mt-1">e.g. Wheat plant</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Branch 2: Are -->
+          <div class="p-4 rounded-2xl bg-sky-50/70 border-2 border-sky-200 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-sky-800 text-center">② ARE (是否開花)</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-sky-300 hover:border-sky-600 text-left transition" data-node="flowering">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-sky-900">FLOWERING</div>
+                  <div class="text-[11px] text-wood-500 mt-1">e.g. Ixora plant</div>
+                </div>
+              </button>
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-sky-300 hover:border-sky-600 text-left transition" data-node="nonflowering">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-sky-900">NON-FLOWERING</div>
+                  <div class="text-[11px] text-wood-500 mt-1">e.g. Moss</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Branch 3: Produce -->
+          <div class="p-4 rounded-2xl bg-amber-50/70 border-2 border-amber-200 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800 text-center">③ PRODUCE (繁殖方式)</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-amber-300 hover:border-amber-600 text-left transition" data-node="seeds">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-amber-900">SEEDS</div>
+                  <div class="text-[11px] text-wood-500 mt-1">e.g. Papaya plant</div>
+                </div>
+              </button>
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-amber-300 hover:border-amber-600 text-left transition" data-node="spores">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-amber-900">SPORES</div>
+                  <div class="text-[11px] text-wood-500 mt-1">e.g. Fern</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Branch 4: Bear -->
+          <div class="p-4 rounded-2xl bg-parchment border-2 border-wood-400/40 space-y-3">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-wood-600 text-center">④ BEAR (果實種類)</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-wood-400/40 hover:border-wood-600 text-left transition" data-node="fleshy">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-wood-600">FLESHY FRUIT</div>
+                  <div class="text-[11px] text-slate-500 mt-1">e.g. Tomato plant</div>
+                </div>
+              </button>
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-wood-400/40 hover:border-wood-600 text-left transition" data-node="dry">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-wood-600">DRY FRUIT</div>
+                  <div class="text-[11px] text-slate-500 mt-1">e.g. Pea plant</div>
+                </div>
+              </button>
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-wood-400/40 hover:border-wood-600 text-left transition" data-node="rough">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-wood-600">ROUGH SKIN</div>
+                  <div class="text-[11px] text-slate-500 mt-1">e.g. Rambutan tree</div>
+                </div>
+              </button>
+              <button type="button" class="mindmap-node relative p-3 rounded-xl bg-white border border-wood-400/40 hover:border-wood-600 text-left transition" data-node="smooth">
+                <div class="mask-content">
+                  <div class="font-extrabold text-xs text-wood-600">SMOOTH SKIN</div>
+                  <div class="text-[11px] text-slate-500 mt-1">e.g. Cherry tree</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mind Map Summary Display -->
+        <div id="mindmapSummaryBox" class="parchment-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-terracotta-600">📌 Selected Node Detail</div>
+            <p class="text-sm font-bold text-sage-800">Click any box above to see its definition and hear it read aloud!</p>
+            <p class="zh text-xs text-wood-500">點擊上方任一分類節點，這裡會顯示重點說明與語音朗讀。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 4: SCIENCE GLOSSARY FLIP CARDS (p. 65)                       -->
+    <!-- =================================================================== -->
+    <section id="mod4" class="module-panel space-y-5">
+      <div class="journal-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-sage-700">🗂️ Science Glossary Flip Cards (p. 65)</h2>
+            <p class="zh text-sm text-wood-500">點擊卡片翻面看定義，按下「✓ 已熟記」記錄學習進度！</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" class="glossary-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-sage-700 text-white" data-filter="all">All <span class="zh">全部</span> (16)</button>
+            <button type="button" class="glossary-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-parchment text-sage-700" data-filter="unmastered">Unmastered <span class="zh">待複習</span></button>
+            <button type="button" class="glossary-filter-btn px-3 py-1.5 rounded-full text-xs font-bold bg-parchment text-sage-700" data-filter="mastered">Mastered <span class="zh">已熟記</span></button>
+          </div>
+        </div>
+
+        <div id="glossaryGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 16 Flip Cards populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODULE 5: TEXTBOOK QUIZ CHALLENGE (p. 63–64)                        -->
+    <!-- =================================================================== -->
+    <section id="mod5" class="module-panel space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-sage-700">🏆 Test Yourself — Textbook Quiz (p. 63–64)</h2>
+          <p class="zh text-sm text-wood-500">完成課本 4 大測驗題，即時獲得對錯回饋與觀念解析！</p>
+        </div>
+      </div>
+
+      <!-- Q1: MCQ -->
+      <div class="journal-card p-5 space-y-3" data-quiz-card="q1">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sage-100 text-sage-700">Question 1 (p. 63)</span>
+          <button type="button" class="tts-btn text-sage-600" data-tts="Question 1. Which of the following statements about plants is correct? 1, All plants are edible. 2, All plants produce flowers. 3, All plants grow from seeds. 4, All plants grow and reproduce.">🔊</button>
+        </div>
+        <h3 class="font-extrabold text-sage-800">Which of the following statements about plants is correct?</h3>
+        <p class="zh text-xs text-wood-500">下列哪一項關於植物的敘述是正確的？</p>
+        <div class="grid sm:grid-cols-2 gap-2.5">
+          <button type="button" class="q1-opt text-left p-3 rounded-xl border border-sage-200 hover:bg-sage-50 text-sm font-semibold transition" data-val="1">(1) All plants are edible. <span class="zh block text-xs font-normal text-wood-500">所有植物都可以吃。</span></button>
+          <button type="button" class="q1-opt text-left p-3 rounded-xl border border-sage-200 hover:bg-sage-50 text-sm font-semibold transition" data-val="2">(2) All plants produce flowers. <span class="zh block text-xs font-normal text-wood-500">所有植物都會開花。</span></button>
+          <button type="button" class="q1-opt text-left p-3 rounded-xl border border-sage-200 hover:bg-sage-50 text-sm font-semibold transition" data-val="3">(3) All plants grow from seeds. <span class="zh block text-xs font-normal text-wood-500">所有植物都由種子長成。</span></button>
+          <button type="button" class="q1-opt text-left p-3 rounded-xl border border-sage-200 hover:bg-sage-50 text-sm font-semibold transition" data-val="4">(4) All plants grow and reproduce. <span class="zh block text-xs font-normal text-wood-500">所有植物都會生長與繁殖。</span></button>
+        </div>
+        <div id="q1Feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+      </div>
+
+      <!-- Q2: MCQ with Fruit SVGs -->
+      <div class="journal-card p-5 space-y-3" data-quiz-card="q2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sage-100 text-sage-700">Question 2 (p. 63)</span>
+          <button type="button" class="tts-btn text-sage-600" data-tts="Question 2. How are the following fruits alike? Rambutan, cherry, and lychee. A, They are all edible. B, They all have one seed. C, They all have rough skin.">🔊</button>
+        </div>
+        <h3 class="font-extrabold text-sage-800">How are the following fruits alike?</h3>
+        <p class="zh text-xs text-wood-500">下列三種水果（紅毛丹、櫻桃、荔枝）有哪些共同點？</p>
+
+        <!-- 3 Fruit Cross-Section SVGs -->
+        <div class="grid grid-cols-3 gap-3 max-w-md">
+          <div class="p-2.5 rounded-xl bg-parchment text-center">
+            <svg viewBox="0 0 80 60" class="w-16 h-12 mx-auto">
+              <circle cx="40" cy="30" r="20" fill="#C0392B" stroke="#8E281C" stroke-width="2" stroke-dasharray="3 2"/>
+              <circle cx="40" cy="30" r="14" fill="#FDFBF7"/>
+              <ellipse cx="40" cy="30" rx="6" ry="4" fill="#8B5E3C"/>
+            </svg>
+            <div class="text-xs font-bold text-sage-800 mt-1">Rambutan</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-parchment text-center">
+            <svg viewBox="0 0 80 60" class="w-16 h-12 mx-auto">
+              <path d="M40 16 Q44 6 52 8" stroke="#4A7C59" stroke-width="2" fill="none"/>
+              <circle cx="40" cy="34" r="16" fill="#A91D3A"/>
+              <circle cx="40" cy="34" r="5" fill="#7A4928"/>
+            </svg>
+            <div class="text-xs font-bold text-sage-800 mt-1">Cherry</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-parchment text-center">
+            <svg viewBox="0 0 80 60" class="w-16 h-12 mx-auto">
+              <circle cx="40" cy="30" r="18" fill="#D94E67" stroke="#A63247" stroke-width="2" stroke-dasharray="2 2"/>
+              <circle cx="40" cy="30" r="13" fill="#F8F5F0"/>
+              <ellipse cx="40" cy="30" rx="6" ry="4.5" fill="#5C3A21"/>
+            </svg>
+            <div class="text-xs font-bold text-sage-800 mt-1">Lychee</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-cream border border-sage-200 text-xs space-y-1">
+          <p><strong>A:</strong> They are all edible. <span class="zh text-wood-500">它們都可以食用。</span></p>
+          <p><strong>B:</strong> They all have one seed. <span class="zh text-wood-500">它們都只有一顆種子。</span></p>
+          <p><strong>C:</strong> They all have rough skin. <span class="zh text-wood-500">它們都有粗糙的外皮。</span></p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" class="q2-opt p-2.5 rounded-xl border border-sage-200 hover:bg-sage-50 text-xs font-bold transition" data-val="1">(1) A and B only</button>
+          <button type="button" class="q2-opt p-2.5 rounded-xl border border-sage-200 hover:bg-sage-50 text-xs font-bold transition" data-val="2">(2) A and C only</button>
+          <button type="button" class="q2-opt p-2.5 rounded-xl border border-sage-200 hover:bg-sage-50 text-xs font-bold transition" data-val="3">(3) B and C only</button>
+          <button type="button" class="q2-opt p-2.5 rounded-xl border border-sage-200 hover:bg-sage-50 text-xs font-bold transition" data-val="4">(4) A, B and C</button>
+        </div>
+        <div id="q2Feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+      </div>
+
+      <!-- Q3: Guided Comparison (Plant A vs Plant B) -->
+      <div class="journal-card p-5 space-y-4" data-quiz-card="q3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sage-100 text-sage-700">Question 3 (p. 64)</span>
+          <button type="button" class="tts-btn text-sage-600" data-tts="Question 3. Study the two plants. Plant A is a buttercup plant. Plant B is a bird's nest fern. a, State two differences between plant A and plant B. b, Which plant is fruit-bearing? Explain your answer.">🔊</button>
+        </div>
+        <h3 class="font-extrabold text-sage-800">Study the two plants: Plant A (Buttercup) &amp; Plant B (Bird's Nest Fern)</h3>
+
+        <div class="grid grid-cols-2 gap-4 max-w-lg">
+          <div class="p-3 rounded-xl bg-parchment text-center">
+            <svg viewBox="0 0 120 100" class="w-24 h-20 mx-auto">
+              <polygon points="40,70 80,70 72,95 48,95" fill="#A65E3E"/>
+              <line x1="60" y1="70" x2="50" y2="30" stroke="#4A7C59" stroke-width="3"/>
+              <line x1="60" y1="70" x2="72" y2="35" stroke="#4A7C59" stroke-width="3"/>
+              <circle cx="50" cy="28" r="9" fill="#D9383A"/>
+              <circle cx="72" cy="33" r="8" fill="#D9383A"/>
+            </svg>
+            <div class="font-extrabold text-xs text-sage-800">Plant A</div>
+            <div class="zh text-[11px] text-wood-500">毛茛（開花草本）</div>
+          </div>
+          <div class="p-3 rounded-xl bg-parchment text-center">
+            <svg viewBox="0 0 120 100" class="w-24 h-20 mx-auto">
+              <rect x="42" y="75" width="36" height="16" rx="4" fill="#5C4033"/>
+              <path d="M60 76 Q35 45 18 35 M60 76 Q48 35 45 18 M60 76 Q72 35 75 18 M60 76 Q85 45 102 35" stroke="#4A7C59" stroke-width="6" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div class="font-extrabold text-xs text-sage-800">Plant B</div>
+            <div class="zh text-[11px] text-wood-500">山蘇（不開花蕨類）</div>
+          </div>
+        </div>
+
+        <!-- (a) Checklist -->
+        <div class="space-y-2">
+          <p class="text-sm font-bold text-sage-800">(a) Select <strong>two</strong> valid differences between Plant A and Plant B: <span class="zh text-xs font-normal text-wood-500">勾選兩個正確的差異：</span></p>
+          <div class="space-y-1.5 text-xs">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream border border-sage-200 cursor-pointer">
+              <input type="checkbox" class="q3a-check accent-sage-600" value="correct1" />
+              <span>Plant A is a flowering plant, while Plant B is a non-flowering plant. <span class="zh text-wood-500">（A 會開花，B 不開花）</span></span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream border border-sage-200 cursor-pointer">
+              <input type="checkbox" class="q3a-check accent-sage-600" value="correct2" />
+              <span>Plant A reproduces by seeds, while Plant B reproduces by spores. <span class="zh text-wood-500">（A 產生種子，B 產生孢子）</span></span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl bg-cream border border-sage-200 cursor-pointer">
+              <input type="checkbox" class="q3a-check accent-sage-600" value="wrong" />
+              <span>Plant A has a thick woody trunk, while Plant B floats on water. <span class="zh text-wood-500">（A 有粗樹幹，B 漂浮在水面）</span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- (b) Fruit-bearing -->
+        <div class="space-y-2">
+          <p class="text-sm font-bold text-sage-800">(b) Which plant is fruit-bearing? Explain your answer. <span class="zh text-xs font-normal text-wood-500">哪一株會結果實？為什麼？</span></p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="q3b-btn px-4 py-2 rounded-xl border border-sage-300 bg-white hover:bg-sage-50 text-xs font-bold" data-val="A">Plant A</button>
+            <button type="button" class="q3b-btn px-4 py-2 rounded-xl border border-sage-300 bg-white hover:bg-sage-50 text-xs font-bold" data-val="B">Plant B</button>
+          </div>
+        </div>
+
+        <button id="checkQ3Btn" type="button" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm transition">
+          ✅ Check Q3 &amp; Show Model Answer <span class="zh">對答案並看範例</span>
+        </button>
+        <div id="q3Feedback" class="hidden p-3.5 rounded-xl text-xs space-y-1.5"></div>
+      </div>
+
+      <!-- Q4: Interactive Classification Chart -->
+      <div class="journal-card p-5 space-y-4" data-quiz-card="q4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sage-100 text-sage-700">Question 4 (p. 64)</span>
+          <button type="button" class="tts-btn text-sage-600" data-tts="Question 4. Study the classification chart. Plants are grouped into A, which includes Fern and Plant X, and B, which includes Grass and Plant Y. What could A and B be? What could plants X and Y be?">🔊</button>
+        </div>
+        <h3 class="font-extrabold text-sage-800">Complete the Classification Chart</h3>
+        <p class="zh text-xs text-wood-500">觀察分類圖：Fern（蕨類）在 A 組，Grass（草）在 B 組。請選出正確的分類名稱與代表植物！</p>
+
+        <!-- Visual Chart -->
+        <div class="p-4 rounded-2xl bg-parchment space-y-4">
+          <div class="flex justify-center">
+            <div class="px-6 py-1.5 rounded-full bg-sage-700 text-white font-extrabold text-sm">Plants</div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <!-- Group A -->
+            <div class="p-3.5 rounded-xl bg-white border-2 border-sage-300 space-y-2.5">
+              <label class="block text-xs font-bold text-sage-700">Group A:</label>
+              <select id="q4A" class="w-full p-2 rounded-lg border border-sage-300 text-xs font-semibold bg-cream">
+                <option value="">-- Choose A --</option>
+                <option value="nonflowering">Non-flowering plants (不開花植物)</option>
+                <option value="spore">Spore-producing plants (孢子植物)</option>
+                <option value="flowering">Flowering plants (開花植物)</option>
+              </select>
+              <div class="p-2.5 rounded-lg bg-sage-50 text-xs space-y-2">
+                <div class="font-bold text-sage-800">• Fern (蕨類)</div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sage-800 whitespace-nowrap">• Plant X:</span>
+                  <select id="q4X" class="flex-1 p-1.5 rounded-lg border border-sage-300 text-xs bg-white">
+                    <option value="">-- Choose X --</option>
+                    <option value="moss">Moss (苔蘚)</option>
+                    <option value="sunflower">Sunflower (向日葵)</option>
+                    <option value="rose">Rose plant (玫瑰)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group B -->
+            <div class="p-3.5 rounded-xl bg-white border-2 border-sage-300 space-y-2.5">
+              <label class="block text-xs font-bold text-sage-700">Group B:</label>
+              <select id="q4B" class="w-full p-2 rounded-lg border border-sage-300 text-xs font-semibold bg-cream">
+                <option value="">-- Choose B --</option>
+                <option value="flowering">Flowering plants (開花植物)</option>
+                <option value="seed">Seed-producing plants (種子植物)</option>
+                <option value="nonflowering">Non-flowering plants (不開花植物)</option>
+              </select>
+              <div class="p-2.5 rounded-lg bg-sage-50 text-xs space-y-2">
+                <div class="font-bold text-sage-800">• Grass (草)</div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sage-800 whitespace-nowrap">• Plant Y:</span>
+                  <select id="q4Y" class="flex-1 p-1.5 rounded-lg border border-sage-300 text-xs bg-white">
+                    <option value="">-- Choose Y --</option>
+                    <option value="sunflower">Sunflower (向日葵)</option>
+                    <option value="ixora">Ixora plant (仙丹花)</option>
+                    <option value="moss">Moss (苔蘚)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="checkQ4Btn" type="button" class="px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm transition">
+          ✅ Check Classification Chart <span class="zh">檢查分類圖</span>
+        </button>
+        <div id="q4Feedback" class="hidden p-3.5 rounded-xl text-xs font-semibold"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- CUSTOM RESET CONFIRMATION MODAL (No browser confirm/alert)            -->
+  <!-- ===================================================================== -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div class="journal-card max-w-sm w-full p-6 space-y-4">
+      <h3 class="text-lg font-extrabold text-sage-800">Reset Explorer Progress?</h3>
+      <p class="text-sm text-slate-600">This will clear your saved module visits, mastered glossary cards, and quiz scores. <span class="zh block text-xs text-wood-500 mt-1">這會清除所有已記錄的學習進度、字彙熟記狀態與測驗紀錄。</span></p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl bg-parchment text-sage-700 font-bold text-xs hover:bg-sage-100">Cancel <span class="zh">取消</span></button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-bold text-xs hover:bg-terracotta-600">Yes, Reset <span class="zh">確定重設</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-8 py-4 text-center text-xs text-wood-500 border-t border-sage-200/70 bg-cream/80">
+    🌿 Grade 3 Science • Unit 4: Classifying Plants (p. 49–65) • Forest Botanical Field Journal
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE APPLICATION LOGIC                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. STATE & LOCALSTORAGE PERSISTENCE
+      ------------------------------------------------------------------- */
+      const STORAGE_KEY = 'sci_g3_unit4_plants_progress_v1';
+
+      const defaultState = {
+        visitedModules: ['mod1'],
+        masteredGlossary: [],
+        completedQuizzes: []
+      };
+
+      let appState = loadState();
+      let currentSpeed = 1.0;
+      let isEnglishOnly = false;
+      let isMaskMode = false;
+      let currentFruitRound = 'roundA';
+      let fruitSortedMap = {};
+      let q3bSelection = '';
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return {
+            visitedModules: Array.isArray(parsed.visitedModules) ? parsed.visitedModules : ['mod1'],
+            masteredGlossary: Array.isArray(parsed.masteredGlossary) ? parsed.masteredGlossary : [],
+            completedQuizzes: Array.isArray(parsed.completedQuizzes) ? parsed.completedQuizzes : []
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+        updateProgressUI();
+      }
+
+      function updateProgressUI() {
+        // Total milestones: 5 modules + 16 glossary cards + 4 quizzes = 25 points
+        const total = 25;
+        const earned =
+          appState.visitedModules.length +
+          appState.masteredGlossary.length +
+          appState.completedQuizzes.length;
+        const pct = Math.min(100, Math.round((earned / total) * 100));
+        const fill = document.getElementById('progressBarFill');
+        const txt = document.getElementById('progressText');
+        if (fill) fill.style.width = pct + '%';
+        if (txt) txt.textContent = `Explorer Progress: ${pct}% (${earned}/${total})`;
+      }
+
+      /* -------------------------------------------------------------------
+         2. BROWSER TTS (SPEECH SYNTHESIS)
+      ------------------------------------------------------------------- */
+      function speakText(text) {
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-US';
+          utter.rate = currentSpeed;
+          const voices = window.speechSynthesis.getVoices();
+          const enVoice = voices.find(v => v.lang && (v.lang.startsWith('en-US') || v.lang.startsWith('en-GB')));
+          if (enVoice) utter.voice = enVoice;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          // Fail silently if TTS is blocked
+        }
+      }
+
+      function stopAudio() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      // Global delegated click for any .tts-btn with data-tts
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest('.tts-btn');
+        if (btn && btn.dataset.tts) {
+          e.stopPropagation();
+          speakText(btn.dataset.tts);
+        }
+      });
+
+      document.getElementById('stopAudioBtn').addEventListener('click', stopAudio);
+
+      // Speed selector buttons
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          currentSpeed = parseFloat(this.dataset.speed) || 1.0;
+          document.querySelectorAll('.speed-btn').forEach(b => {
+            b.classList.remove('bg-sage-500', 'text-white', 'shadow-sm');
+            b.classList.add('text-wood-600');
+          });
+          this.classList.add('bg-sage-500', 'text-white', 'shadow-sm');
+          this.classList.remove('text-wood-600');
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         3. LANGUAGE TOGGLE & MODULE NAVIGATION
+      ------------------------------------------------------------------- */
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const langToggleLabel = document.getElementById('langToggleLabel');
+
+      langToggleBtn.addEventListener('click', function () {
+        isEnglishOnly = !isEnglishOnly;
+        document.body.classList.toggle('english-only', isEnglishOnly);
+        langToggleLabel.textContent = isEnglishOnly ? 'Only English' : '雙語輔助 (EN+繁中)';
+      });
+
+      // Module Tabs
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+          const targetId = this.dataset.module;
+          document.querySelectorAll('.nav-tab').forEach(t => {
+            t.classList.remove('bg-sage-700', 'text-white', 'shadow-sm');
+            t.classList.add('bg-parchment', 'text-sage-700');
+          });
+          this.classList.add('bg-sage-700', 'text-white', 'shadow-sm');
+          this.classList.remove('bg-parchment', 'text-sage-700');
+
+          document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+          const panel = document.getElementById(targetId);
+          if (panel) panel.classList.add('active');
+
+          if (!appState.visitedModules.includes(targetId)) {
+            appState.visitedModules.push(targetId);
+            saveState();
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Lab Sub-tabs (Module 2)
+      document.querySelectorAll('.lab-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+          const targetLab = this.dataset.lab;
+          document.querySelectorAll('.lab-tab').forEach(t => {
+            t.classList.remove('bg-sage-600', 'text-white');
+            t.classList.add('bg-parchment', 'text-sage-700');
+          });
+          this.classList.add('bg-sage-600', 'text-white');
+          this.classList.remove('bg-parchment', 'text-sage-700');
+
+          document.querySelectorAll('.lab-panel').forEach(p => p.classList.remove('active'));
+          const lp = document.getElementById(targetLab);
+          if (lp) lp.classList.add('active');
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         4. MODULE 2 - LAB 1: HEIGHT RULER COMPARATOR
+      ------------------------------------------------------------------- */
+      const stemData = {
+        tree: {
+          title: 'Trees (喬木 / 大樹)',
+          badge: 'Woody Stem • ≥ 6 metres tall',
+          desc: 'Trees are at least six metres tall. They have a thick and woody stem covered with bark, called a trunk.',
+          zh: '樹木至少有 6 公尺高，具有覆蓋著樹皮（bark）的粗壯木質莖，稱為「樹幹（trunk）」。',
+          examples: 'Baobab tree (猴麵包樹), Redwood tree (紅杉樹)',
+          svg: `
+            <rect x="160" y="65" width="32" height="133" rx="6" fill="#8B5E3C"/>
+            <circle cx="176" cy="50" r="40" fill="#3D694A"/>
+            <circle cx="145" cy="65" r="24" fill="#4A7C59"/>
+            <circle cx="206" cy="65" r="24" fill="#4A7C59"/>
+            <text x="200" y="145" font-size="11" font-weight="700" fill="#6E492D">← trunk (≥ 6m)</text>
+          `
+        },
+        shrub: {
+          title: 'Shrubs (灌木)',
+          badge: 'Woody Stem • < 6 metres tall',
+          desc: 'Shrubs have a woody stem and are less than six metres tall. Their branches grow close to the ground.',
+          zh: '灌木具有木質莖，但高度小於 6 公尺，枝條通常貼近地面生長。',
+          examples: 'Rose plant (玫瑰), Hibiscus plant (朱槿)',
+          svg: `
+            <line x1="175" y1="198" x2="150" y2="145" stroke="#8B5E3C" stroke-width="5"/>
+            <line x1="175" y1="198" x2="200" y2="145" stroke="#8B5E3C" stroke-width="5"/>
+            <circle cx="175" cy="145" r="34" fill="#4A7C59"/>
+            <circle cx="155" cy="155" r="22" fill="#5E996E"/>
+            <circle cx="195" cy="155" r="22" fill="#5E996E"/>
+            <circle cx="162" cy="140" r="5" fill="#E84A5F"/>
+            <circle cx="188" cy="148" r="5" fill="#E84A5F"/>
+            <circle cx="176" cy="128" r="5" fill="#E84A5F"/>
+          `
+        },
+        herb: {
+          title: 'Herbs (草本植物)',
+          badge: 'Non-woody Stem • Few cm to ~1 m',
+          desc: 'Like grasses, herbs do not have woody stems. They are usually green and soft, ranging from a few centimetres to about one metre in height.',
+          zh: '沒有木質莖（通常是綠色且柔軟的），高度從幾公分到約 1 公尺。',
+          examples: 'Buttercup plant (毛茛), Iris plant (鳶尾花)',
+          svg: `
+            <line x1="175" y1="198" x2="165" y2="168" stroke="#4A7C59" stroke-width="3"/>
+            <line x1="175" y1="198" x2="185" y2="166" stroke="#4A7C59" stroke-width="3"/>
+            <circle cx="165" cy="166" r="6" fill="#D9383A"/>
+            <circle cx="185" cy="164" r="6" fill="#7D5BA6"/>
+          `
+        },
+        grass: {
+          title: 'Grasses (禾草類)',
+          badge: 'Non-woody Stem • Long & narrow leaves',
+          desc: 'Grasses are much smaller than trees. They have non-woody stems. Long and narrow leaves grow from the stem.',
+          zh: '比樹小得多，具有非木質莖，並從莖長出細長（long and narrow）的葉子。',
+          examples: 'Rice plant (水稻), Barley plant (大麥), Wheat plant (小麥)',
+          svg: `
+            <path d="M160 198 Q150 175 142 168 M172 198 Q170 170 174 162 M184 198 Q194 175 204 170" stroke="#5E996E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="174" cy="160" rx="4" ry="8" fill="#E6B800"/>
+          `
+        }
+      };
+
+      function renderStem(key) {
+        const d = stemData[key];
+        document.getElementById('stemPlantGraphic').innerHTML = d.svg;
+        document.getElementById('stemInfoCard').innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sage-600 text-white">${d.badge}</span>
+            <button type="button" class="tts-btn px-2.5 py-1 rounded-full bg-white text-sage-700 text-xs font-bold border border-sage-200" data-tts="${d.desc}">🔊 Listen</button>
+          </div>
+          <h4 class="text-xl font-extrabold text-sage-800">${d.title}</h4>
+          <p class="text-sm text-slate-700 leading-relaxed">${d.desc}</p>
+          <p class="zh text-xs text-wood-600 leading-relaxed">${d.zh}</p>
+          <div class="pt-2 border-t border-wood-400/20 text-xs">
+            <strong class="text-sage-700">Examples:</strong> ${d.examples}
+          </div>
+        `;
+      }
+
+      document.querySelectorAll('.stem-select-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.stem-select-btn').forEach(b => {
+            b.classList.remove('bg-sage-700', 'text-white');
+            b.classList.add('bg-parchment', 'text-sage-700');
+          });
+          this.classList.add('bg-sage-700', 'text-white');
+          this.classList.remove('bg-parchment', 'text-sage-700');
+          renderStem(this.dataset.stem);
+        });
+      });
+      renderStem('tree');
+
+      // Vine Comparison & Bamboo Pop-up
+      document.getElementById('toggleVineCompareBtn').addEventListener('click', function () {
+        document.getElementById('vineCompareAnswer').classList.toggle('hidden');
+      });
+      document.getElementById('revealBambooBtn').addEventListener('click', function () {
+        document.getElementById('bambooAnswer').classList.remove('hidden');
+      });
+
+      /* -------------------------------------------------------------------
+         5. MODULE 2 - LAB 3: SEEDS & MICROSCOPE STATION
+      ------------------------------------------------------------------- */
+      const seedFruits = {
+        many: [
+          { name: 'Papaya', zh: '木瓜', emoji: '🥭', note: 'Packed with many black seeds inside.' },
+          { name: 'Guava', zh: '芭樂', emoji: '🍐', note: 'Many small, hard seeds in the centre.' },
+          { name: 'Rock Melon', zh: '哈密瓜', emoji: '🍈', note: 'Many flat seeds clustered inside.' }
+        ],
+        one: [
+          { name: 'Lychee', zh: '荔枝', emoji: '🍒', note: 'One shiny dark brown seed.' },
+          { name: 'Peach', zh: '桃子', emoji: '🍑', note: 'One large, hard pit (seed).' },
+          { name: 'Mango', zh: '芒果', emoji: '🥭', note: 'One big, flat seed in the middle.' }
+        ]
+      };
+
+      function renderSeedFruits(type) {
+        const grid = document.getElementById('seedFruitsGrid');
+        grid.innerHTML = seedFruits[type].map(f => `
+          <div class="p-4 rounded-2xl bg-parchment border border-wood-400/20 text-center space-y-1">
+            <div class="text-3xl">${f.emoji}</div>
+            <div class="font-extrabold text-sage-800">${f.name} <span class="zh text-xs font-normal text-wood-500">${f.zh}</span></div>
+            <p class="text-xs text-slate-600">${f.note}</p>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('.seed-filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.seed-filter-btn').forEach(b => {
+            b.classList.remove('bg-sage-600', 'text-white');
+            b.classList.add('bg-parchment', 'text-sage-700');
+          });
+          this.classList.add('bg-sage-600', 'text-white');
+          this.classList.remove('bg-parchment', 'text-sage-700');
+          renderSeedFruits(this.dataset.seed);
+        });
+      });
+      renderSeedFruits('many');
+
+      // Microscope Viewer
+      function showMicroscope(type) {
+        const lens = document.getElementById('microscopeLens');
+        const desc = document.getElementById('microscopeDesc');
+        if (type === 'fern') {
+          lens.innerHTML = `
+            <svg viewBox="0 0 120 120" class="w-full h-full bg-lime-50">
+              <path d="M10 95 L110 25" stroke="#4A7C59" stroke-width="26" stroke-linecap="round"/>
+              <circle cx="38" cy="70" r="4" fill="#7A3E1D"/><circle cx="52" cy="60" r="4" fill="#7A3E1D"/>
+              <circle cx="66" cy="50" r="4" fill="#7A3E1D"/><circle cx="80" cy="40" r="4" fill="#7A3E1D"/>
+              <circle cx="46" cy="80" r="4" fill="#7A3E1D"/><circle cx="60" cy="70" r="4" fill="#7A3E1D"/>
+              <circle cx="74" cy="60" r="4" fill="#7A3E1D"/><circle cx="88" cy="50" r="4" fill="#7A3E1D"/>
+            </svg>
+          `;
+          desc.innerHTML = `
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-sage-600 text-white">FERN ZOOM 10x</span>
+            <h4 class="text-lg font-extrabold text-sage-800">Spore Bags (孢子囊堆)</h4>
+            <p class="text-sm text-slate-700">In ferns, the spores are usually found in <strong>spore bags on the underside of the leaf</strong>. The microscopic spores grow into new plants.</p>
+            <p class="zh text-xs text-wood-600">蕨類的孢子通常藏在<strong>葉子背面的孢子囊堆（spore bags）</strong>裡！</p>
+          `;
+        } else {
+          lens.innerHTML = `
+            <svg viewBox="0 0 120 120" class="w-full h-full bg-amber-50">
+              <line x1="35" y1="115" x2="35" y2="55" stroke="#A65E3E" stroke-width="3"/>
+              <ellipse cx="35" cy="48" rx="7" ry="12" fill="#4A7C59"/>
+              <line x1="60" y1="115" x2="60" y2="42" stroke="#A65E3E" stroke-width="3"/>
+              <ellipse cx="60" cy="34" rx="8" ry="13" fill="#5E996E"/>
+              <line x1="85" y1="115" x2="85" y2="58" stroke="#A65E3E" stroke-width="3"/>
+              <ellipse cx="85" cy="50" rx="7" ry="12" fill="#4A7C59"/>
+            </svg>
+          `;
+          desc.innerHTML = `
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-sage-600 text-white">MOSS ZOOM 10x</span>
+            <h4 class="text-lg font-extrabold text-sage-800">Spore Capsules (孢子囊)</h4>
+            <p class="text-sm text-slate-700">In mosses, the spores are contained within <strong>spore capsules at the top of the plant</strong>.</p>
+            <p class="zh text-xs text-wood-600">苔蘚的孢子藏在<strong>植物頂端的孢子囊（spore capsules）</strong>裡面！</p>
+          `;
+        }
+      }
+
+      document.getElementById('zoomFernBtn').addEventListener('click', () => showMicroscope('fern'));
+      document.getElementById('zoomMossBtn').addEventListener('click', () => showMicroscope('moss'));
+      showMicroscope('fern');
+
+      /* -------------------------------------------------------------------
+         6. MODULE 2 - LAB 4: FRUIT CLASSIFICATION GAME
+      ------------------------------------------------------------------- */
+      const fruitRounds = {
+        roundA: {
+          hint: 'Fleshy fruits are soft & juicy. Dry fruits are usually hard.',
+          cat1: { id: 'fleshy', label: 'Fleshy Fruit (肉質果)' },
+          cat2: { id: 'dry', label: 'Dry Fruit (乾果)' },
+          items: [
+            { id: 'orange', name: 'Orange', zh: '柳橙', emoji: '🍊', ans: 'fleshy' },
+            { id: 'tomato', name: 'Tomato', zh: '番茄', emoji: '🍅', ans: 'fleshy' },
+            { id: 'grape', name: 'Grape', zh: '葡萄', emoji: '🍇', ans: 'fleshy' },
+            { id: 'pea', name: 'Pea pod', zh: '豌豆莢', emoji: '🫛', ans: 'dry' },
+            { id: 'hazelnut', name: 'Hazelnut', zh: '榛果', emoji: '🌰', ans: 'dry' },
+            { id: 'dandelion', name: 'Dandelion fruit', zh: '蒲公英果實', emoji: '🌬️', ans: 'dry' }
+          ]
+        },
+        roundB: {
+          hint: 'Rough skin has hair-like structures or thorns. Smooth skin is smooth.',
+          cat1: { id: 'rough', label: 'Rough Skin (粗糙外皮)' },
+          cat2: { id: 'smooth', label: 'Smooth Skin (光滑外皮)' },
+          items: [
+            { id: 'kiwi', name: 'Kiwifruit', zh: '奇異果', emoji: '🥝', ans: 'rough' },
+            { id: 'durian', name: 'Durian', zh: '榴槤', emoji: '🦔', ans: 'rough' },
+            { id: 'rambutan', name: 'Rambutan', zh: '紅毛丹', emoji: '🔴', ans: 'rough' },
+            { id: 'cherry', name: 'Cherry', zh: '櫻桃', emoji: '🍒', ans: 'smooth' },
+            { id: 'apple', name: 'Apple', zh: '蘋果', emoji: '🍎', ans: 'smooth' },
+            { id: 'watermelon', name: 'Watermelon', zh: '西瓜', emoji: '🍉', ans: 'smooth' }
+          ]
+        }
+      };
+
+      function renderFruitGame() {
+        const r = fruitRounds[currentFruitRound];
+        document.getElementById('fruitRoundHint').textContent = r.hint;
+        const grid = document.getElementById('fruitGameGrid');
+        let correctCount = 0;
+
+        grid.innerHTML = r.items.map(item => {
+          const state = fruitSortedMap[item.id];
+          if (state === 'correct') correctCount++;
+          const borderClass =
+            state === 'correct'
+              ? 'border-sage-600 bg-sage-50'
+              : state === 'wrong'
+              ? 'border-terracotta-500 bg-red-50/60'
+              : 'border-sage-200 bg-white';
+
+          return `
+            <div class="p-3.5 rounded-2xl border-2 ${borderClass} flex flex-col justify-between gap-2.5 transition">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">${item.emoji}</span>
+                  <div>
+                    <div class="font-extrabold text-sm text-sage-800">${item.name}</div>
+                    <div class="zh text-[11px] text-wood-500">${item.zh}</div>
+                  </div>
+                </div>
+                ${state === 'correct' ? '<span class="text-xs font-extrabold text-sage-700">✅ Correct!</span>' : state === 'wrong' ? '<span class="text-xs font-extrabold text-terracotta-600">❌ Try again</span>' : ''}
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" class="fruit-pick-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-parchment hover:bg-sage-600 hover:text-white transition" data-item="${item.id}" data-pick="${r.cat1.id}">${r.cat1.label}</button>
+                <button type="button" class="fruit-pick-btn py-1.5 px-2 rounded-lg text-[11px] font-bold bg-parchment hover:bg-sage-600 hover:text-white transition" data-item="${item.id}" data-pick="${r.cat2.id}">${r.cat2.label}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('fruitScoreBadge').textContent = `Score: ${correctCount} / ${r.items.length}`;
+
+        grid.querySelectorAll('.fruit-pick-btn').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const itemObj = r.items.find(i => i.id === this.dataset.item);
+            if (!itemObj) return;
+            fruitSortedMap[itemObj.id] = this.dataset.pick === itemObj.ans ? 'correct' : 'wrong';
+            renderFruitGame();
+          });
+        });
+      }
+
+      document.querySelectorAll('.fruit-round-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          currentFruitRound = this.dataset.round;
+          fruitSortedMap = {};
+          document.querySelectorAll('.fruit-round-btn').forEach(b => {
+            b.classList.remove('bg-sage-700', 'text-white');
+            b.classList.add('bg-parchment', 'text-sage-700');
+          });
+          this.classList.add('bg-sage-700', 'text-white');
+          this.classList.remove('bg-parchment', 'text-sage-700');
+          renderFruitGame();
+        });
+      });
+
+      document.getElementById('resetFruitGameBtn').addEventListener('click', function () {
+        fruitSortedMap = {};
+        renderFruitGame();
+      });
+      renderFruitGame();
+
+      // Quick Check p. 61 toggles
+      document.querySelectorAll('.qc-reveal-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const el = document.getElementById(this.dataset.target);
+          if (el) el.classList.toggle('hidden');
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         7. MODULE 3: INTERACTIVE MIND MAP
+      ------------------------------------------------------------------- */
+      const mindMapDetails = {
+        woody: { title: 'Woody Stems (木質莖)', en: 'Thick stems covered with bark, such as the Baobab tree, shrubs, and woody vines.', zh: '覆蓋著樹皮的木質莖，例如猴麵包樹、灌木與木質藤本。' },
+        nonwoody: { title: 'Non-woody Stems (非木質莖)', en: 'Usually green and soft stems without bark, such as wheat, grasses, herbs, and morning glory.', zh: '沒有樹皮、通常綠色柔軟的莖，例如小麥、草本植物與牽牛花。' },
+        flowering: { title: 'Flowering Plants (開花植物)', en: 'Plants that produce flowers, such as the Ixora plant, sunflower, bougainvillea, and grass.', zh: '會開花的植物，例如仙丹花、向日葵、九重葛與草。' },
+        nonflowering: { title: 'Non-flowering Plants (不開花植物)', en: 'Plants that do not produce flowers, such as moss, ferns, and conifers.', zh: '不會開花的植物，例如苔蘚、蕨類與針葉樹。' },
+        seeds: { title: 'Produce Seeds (產生種子)', en: 'All flowering plants produce fruits with seeds inside, such as the papaya plant.', zh: '開花植物會結果實並在其中產生種子，例如木瓜。' },
+        spores: { title: 'Produce Spores (產生孢子)', en: 'Non-flowering plants like ferns and mosses produce microscopic spores.', zh: '蕨類與苔蘚等不開花植物會產生微小的孢子。' },
+        fleshy: { title: 'Fleshy Fruit (肉質果)', en: 'Soft and juicy fruits, such as tomatoes, oranges, and grapes.', zh: '柔軟多汁的果實，例如番茄、柳橙與葡萄。' },
+        dry: { title: 'Dry Fruit (乾果)', en: 'Usually hard fruits, such as pea pods, hazelnuts, and dandelion fruits.', zh: '通常較堅硬的果實，例如豌豆莢、榛果與蒲公英果實。' },
+        rough: { title: 'Fruit with Rough Skin (粗糙外皮)', en: 'Fruits with hair-like structures or thorns, such as rambutans, durians, and kiwifruits.', zh: '外皮有毛狀或刺狀結構，例如紅毛丹、榴槤與奇異果。' },
+        smooth: { title: 'Fruit with Smooth Skin (光滑外皮)', en: 'Fruits with smooth skin, such as cherries, apples, and watermelons.', zh: '外皮光滑的果實，例如櫻桃、蘋果與西瓜。' }
+      };
+
+      document.getElementById('toggleMaskModeBtn').addEventListener('click', function () {
+        isMaskMode = !isMaskMode;
+        this.innerHTML = isMaskMode
+          ? '👁️ Quiz Mask Mode: ON <span class="zh">抽考模式已開啟</span>'
+          : '🙈 Quiz Mask Mode: OFF <span class="zh">自我抽考遮罩</span>';
+        document.querySelectorAll('.mindmap-node').forEach(node => {
+          node.classList.toggle('masked', isMaskMode);
+          node.classList.remove('revealed');
+        });
+      });
+
+      document.querySelectorAll('.mindmap-node').forEach(node => {
+        node.addEventListener('click', function () {
+          if (isMaskMode) {
+            this.classList.toggle('revealed');
+          }
+          const d = mindMapDetails[this.dataset.node];
+          if (!d) return;
+          document.getElementById('mindmapSummaryBox').innerHTML = `
+            <div class="space-y-1">
+              <div class="text-xs font-extrabold text-terracotta-600">📌 ${d.title}</div>
+              <p class="text-sm font-bold text-sage-800">${d.en}</p>
+              <p class="zh text-xs text-wood-600">${d.zh}</p>
+            </div>
+            <button type="button" class="tts-btn shrink-0 px-3.5 py-2 rounded-xl bg-sage-600 text-white text-xs font-bold hover:bg-sage-700" data-tts="${d.en}">🔊 Listen</button>
+          `;
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         8. MODULE 4: SCIENCE GLOSSARY FLIP CARDS (16 CARDS)
+      ------------------------------------------------------------------- */
+      const glossaryTerms = [
+        { id: 'flowering', word: 'Flowering', icon: '🌸', def: 'Produces flowers.', zh: '開花的（會長出花朵）' },
+        { id: 'grass', word: 'Grass', icon: '🌾', def: 'Plant with a non-woody stem and long and narrow leaves.', zh: '草（非木質莖，細長葉子）' },
+        { id: 'herb', word: 'Herb', icon: '🌼', def: 'Plant with a non-woody stem which ranges from a few centimetres to about one metre in height.', zh: '草本植物（非木質莖，高數公分至約一公尺）' },
+        { id: 'shrub', word: 'Shrub', icon: '🌺', def: 'Plant with a woody stem which is less than six metres tall.', zh: '灌木（木質莖，高度小於六公尺）' },
+        { id: 'spore', word: 'Spore', icon: '✨', def: 'Part of a non-flowering plant that grows into a new plant.', zh: '孢子（不開花植物用來長出新植物的部分）' },
+        { id: 'spore_bag', word: 'Spore bag', icon: '🌿', def: 'Part of a fern that contains spores.', zh: '孢子囊堆（蕨類葉背裝孢子的部位）' },
+        { id: 'spore_capsule', word: 'Spore capsule', icon: '🟢', def: 'Part of a moss that contains spores.', zh: '孢子囊（苔蘚頂端裝孢子的部位）' },
+        { id: 'tree', word: 'Tree', icon: '🌳', def: 'Plant with a woody stem which is at least six metres tall.', zh: '喬木／樹（木質莖，至少六公尺高）' },
+        { id: 'trunk', word: 'Trunk', icon: '🪵', def: 'Stem of a tree.', zh: '樹幹（大樹粗壯的木質莖）' },
+        { id: 'vine', word: 'Vine', icon: '🪴', def: 'Plant that grows on other plants or objects.', zh: '藤本植物（攀附其他植物或物體生長）' },
+        { id: 'woody', word: 'Woody', icon: '🌲', def: 'With the texture of wood.', zh: '木質的（具有木頭質地的）' },
+        { id: 'classify', word: 'Classify', icon: '🗂️', def: 'To group things based on their similarities and differences.', zh: '分類（依特徵將事物分組）' },
+        { id: 'bark', word: 'Bark', icon: '🤎', def: 'The hard outer covering of a woody stem.', zh: '樹皮（包覆在木質莖外層）' },
+        { id: 'conifers', word: 'Conifers', icon: '🎄', def: 'Non-flowering plants that produce cones instead of flowers.', zh: '針葉樹（不開花，結毬果）' },
+        { id: 'fleshy_fruit', word: 'Fleshy fruit', icon: '🍊', def: 'Fruit that is soft and juicy.', zh: '肉質果（柔軟多汁的果實）' },
+        { id: 'dry_fruit', word: 'Dry fruit', icon: '🌰', def: 'Fruit that is usually hard.', zh: '乾果（通常較堅硬的果實）' }
+      ];
+
+      let currentGlossaryFilter = 'all';
+
+      function renderGlossary() {
+        const grid = document.getElementById('glossaryGrid');
+        const filtered = glossaryTerms.filter(t => {
+          const isMastered = appState.masteredGlossary.includes(t.id);
+          if (currentGlossaryFilter === 'mastered') return isMastered;
+          if (currentGlossaryFilter === 'unmastered') return !isMastered;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-wood-500">No cards in this filter yet!</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(t => {
+          const isMastered = appState.masteredGlossary.includes(t.id);
+          return `
+            <div class="flip-card" data-id="${t.id}">
+              <div class="flip-card-inner">
+                <!-- Front -->
+                <div class="flip-card-front">
+                  <div class="flex items-center justify-between">
+                    <span class="text-2xl">${t.icon}</span>
+                    <button type="button" class="tts-btn w-8 h-8 rounded-full bg-sage-100 text-sage-700 hover:bg-sage-200 flex items-center justify-center text-sm" data-tts="${t.word}. ${t.def}" title="Listen">🔊</button>
+                  </div>
+                  <div class="text-center my-auto">
+                    <h4 class="text-lg font-extrabold text-sage-800">${t.word}</h4>
+                    <p class="text-[11px] text-wood-500 mt-1">Tap to flip <span class="zh">點擊翻面</span></p>
+                  </div>
+                  <div class="flex justify-center">
+                    <button type="button" class="master-btn px-3 py-1 rounded-full text-[11px] font-bold transition ${isMastered ? 'bg-sage-600 text-white' : 'bg-parchment text-wood-600 hover:bg-sage-100'}" data-id="${t.id}">
+                      ${isMastered ? '✓ Mastered 已熟記' : '○ Mark Mastered'}
+                    </button>
+                  </div>
+                </div>
+                <!-- Back -->
+                <div class="flip-card-back">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-wood-600">${t.word}</span>
+                    <button type="button" class="tts-btn text-sm text-wood-600" data-tts="${t.def}">🔊</button>
+                  </div>
+                  <div class="my-auto space-y-1.5">
+                    <p class="text-xs font-bold text-sage-800 leading-relaxed">${t.def}</p>
+                    <p class="zh text-xs text-wood-600">${t.zh}</p>
+                  </div>
+                  <div class="text-[10px] text-center text-wood-500">Tap to flip back</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Bind flip & mastered events
+        grid.querySelectorAll('.flip-card').forEach(card => {
+          card.addEventListener('click', function () {
+            this.classList.toggle('flipped');
+          });
+        });
+
+        grid.querySelectorAll('.master-btn').forEach(btn => {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const id = this.dataset.id;
+            const idx = appState.masteredGlossary.indexOf(id);
+            if (idx > -1) {
+              appState.masteredGlossary.splice(idx, 1);
+            } else {
+              appState.masteredGlossary.push(id);
+            }
+            saveState();
+            renderGlossary();
+          });
+        });
+      }
+
+      document.querySelectorAll('.glossary-filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          currentGlossaryFilter = this.dataset.filter;
+          document.querySelectorAll('.glossary-filter-btn').forEach(b => {
+            b.classList.remove('bg-sage-700', 'text-white');
+            b.classList.add('bg-parchment', 'text-sage-700');
+          });
+          this.classList.add('bg-sage-700', 'text-white');
+          this.classList.remove('bg-parchment', 'text-sage-700');
+          renderGlossary();
+        });
+      });
+      renderGlossary();
+
+      /* -------------------------------------------------------------------
+         9. MODULE 5: TEXTBOOK QUIZ LOGIC (Q1–Q4)
+      ------------------------------------------------------------------- */
+      function markQuizCompleted(qId) {
+        if (!appState.completedQuizzes.includes(qId)) {
+          appState.completedQuizzes.push(qId);
+          saveState();
+        }
+      }
+
+      // Q1
+      document.querySelectorAll('.q1-opt').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const fb = document.getElementById('q1Feedback');
+          fb.classList.remove('hidden', 'bg-sage-100', 'text-sage-800', 'bg-red-50', 'text-terracotta-600');
+          if (this.dataset.val === '4') {
+            fb.classList.add('bg-sage-100', 'text-sage-800');
+            fb.innerHTML = '✅ <strong>Correct!</strong> All plants are living things, so they all grow and reproduce. (Not all plants are edible, flower, or grow from seeds.) <span class="zh block mt-1 text-wood-600">答對了！所有植物都是生物，都會生長與繁殖。</span>';
+            markQuizCompleted('q1');
+          } else {
+            fb.classList.add('bg-red-50', 'text-terracotta-600');
+            fb.innerHTML = '❌ Not quite! Think: are ferns flowering? Do all plants grow from seeds? Try again! <span class="zh block mt-1">再想想看：有些植物有毒不能吃，有些植物（如蕨類）不開花也不長種子喔！</span>';
+          }
+        });
+      });
+
+      // Q2
+      document.querySelectorAll('.q2-opt').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const fb = document.getElementById('q2Feedback');
+          fb.classList.remove('hidden', 'bg-sage-100', 'text-sage-800', 'bg-red-50', 'text-terracotta-600');
+          if (this.dataset.val === '1') {
+            fb.classList.add('bg-sage-100', 'text-sage-800');
+            fb.innerHTML = '✅ <strong>Correct! (1) A and B only.</strong> All three are edible and have one seed, but cherries have <strong>smooth skin</strong> (not rough skin). <span class="zh block mt-1 text-wood-600">答對了！三者都可食用且只有一顆種子，但櫻桃是光滑外皮，所以 C 不正確。</span>';
+            markQuizCompleted('q2');
+          } else {
+            fb.classList.add('bg-red-50', 'text-terracotta-600');
+            fb.innerHTML = '❌ Look closely at the cherry! Does a cherry have rough skin? Try again! <span class="zh block mt-1">仔細看櫻桃的外皮，它是光滑的還是粗糙的呢？</span>';
+          }
+        });
+      });
+
+      // Q3
+      document.querySelectorAll('.q3b-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          q3bSelection = this.dataset.val;
+          document.querySelectorAll('.q3b-btn').forEach(b => {
+            b.classList.remove('bg-sage-600', 'text-white');
+            b.classList.add('bg-white');
+          });
+          this.classList.add('bg-sage-600', 'text-white');
+          this.classList.remove('bg-white');
+        });
+      });
+
+      document.getElementById('checkQ3Btn').addEventListener('click', function () {
+        const checked = Array.from(document.querySelectorAll('.q3a-check:checked')).map(c => c.value);
+        const aOk = checked.includes('correct1') && checked.includes('correct2') && !checked.includes('wrong');
+        const bOk = q3bSelection === 'A';
+        const fb = document.getElementById('q3Feedback');
+        fb.classList.remove('hidden', 'bg-sage-100', 'text-sage-800', 'bg-amber-50', 'text-amber-900');
+
+        if (aOk && bOk) {
+          fb.classList.add('bg-sage-100', 'text-sage-800');
+          fb.innerHTML = `
+            <div class="font-extrabold">✅ Excellent work! Both (a) and (b) are correct!</div>
+            <div><strong>Model Answer (a):</strong> Plant A is a flowering plant (reproduces by seeds), whereas Plant B is a non-flowering plant (reproduces by spores).</div>
+            <div><strong>Model Answer (b):</strong> Plant A is fruit-bearing because it is a flowering plant, and fruits develop from flowers.</div>
+          `;
+          markQuizCompleted('q3');
+        } else {
+          fb.classList.add('bg-amber-50', 'text-amber-900');
+          fb.innerHTML = `
+            <div class="font-extrabold">💡 Almost there! Check your selections:</div>
+            <div>• For (a), pick the two differences about <strong>flowers</strong> and <strong>seeds/spores</strong>.</div>
+            <div>• For (b), only flowering plants bear fruit, so choose <strong>Plant A</strong>!</div>
+          `;
+        }
+      });
+
+      // Q4
+      document.getElementById('checkQ4Btn').addEventListener('click', function () {
+        const a = document.getElementById('q4A').value;
+        const b = document.getElementById('q4B').value;
+        const x = document.getElementById('q4X').value;
+        const y = document.getElementById('q4Y').value;
+        const fb = document.getElementById('q4Feedback');
+        fb.classList.remove('hidden', 'bg-sage-100', 'text-sage-800', 'bg-red-50', 'text-terracotta-600');
+
+        const validPairAB = (a === 'nonflowering' && b === 'flowering') || (a === 'spore' && b === 'seed');
+        const validX = x === 'moss';
+        const validY = y === 'sunflower' || y === 'ixora';
+
+        if (validPairAB && validX && validY) {
+          fb.classList.add('bg-sage-100', 'text-sage-800');
+          fb.innerHTML = '✅ <strong>Spot on!</strong> Fern &amp; Moss are Non-flowering (Spore-producing) plants, while Grass &amp; Sunflower/Ixora are Flowering (Seed-producing) plants! <span class="zh block mt-1 text-wood-600">完全正確！蕨類與苔蘚屬於不開花（孢子）植物，草與向日葵／仙丹花屬於開花（種子）植物！</span>';
+          markQuizCompleted('q4');
+        } else {
+          fb.classList.add('bg-red-50', 'text-terracotta-600');
+          fb.innerHTML = '❌ Check the pairs! Remember: Fern is non-flowering (spores), and Grass is flowering (seeds). Make sure A &amp; B are matching opposites! <span class="zh block mt-1">提示：蕨類（Fern）不開花、草（Grass）會開花，A 與 B 要成對喔！</span>';
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         10. RESET PROGRESS MODAL
+      ------------------------------------------------------------------- */
+      const resetModal = document.getElementById('resetModal');
+      document.getElementById('openResetModalBtn').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+      document.getElementById('confirmResetBtn').addEventListener('click', () => {
+        appState = JSON.parse(JSON.stringify(defaultState));
+        saveState();
+        renderGlossary();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+
+      // Initialize progress bar on load
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>
